@@ -34,19 +34,7 @@
 <img src="login.png" alt="Login screen" width="420">
 </div>
 
-### Warden Dashboard
-![Warden dashboard with escalated complaints](screenshots/warden-dashboard.png)
 
-### Student Dashboard
-![Student dashboard](screenshots/student-dashboard.png)
-
-| Report | Complaint History |
-|:---:|:---:|
-| ![Report window](screenshots/report.png) | ![Complaint history window](screenshots/history.png) |
-
-<div align="center">
-<img src="screenshots/login.png" alt="Login screen" width="420">
-</div>
 
 ## 🔄 How It Works
 
