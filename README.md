@@ -1,70 +1,89 @@
-# Hostel Maintenance & Auto-Escalation Portal
+<div align="center">
 
-A Java desktop mini project. Students report hostel problems, the warden assigns
-workers, and complaints that cross their time limit are escalated automatically.
+# 🏠 Hostel Maintenance & Auto-Escalation Portal
 
-## Requirements
-JDK 11 or later. No external library or database is needed.
+**No more forgotten complaints. If a problem is not fixed in time, it moves up automatically.**
 
-## How to run
-- Windows: double-click `run.bat`
-- Linux / macOS: `sh run.sh`
-- Eclipse / IntelliJ: create a Java project, copy the `hostel` folder into `src`,
-  and run `hostel.Main`
+![Java](https://img.shields.io/badge/Java-11%2B-orange)
+![GUI](https://img.shields.io/badge/GUI-Swing-blue)
+![Database](https://img.shields.io/badge/Database-Not%20required-brightgreen)
 
-## Sample logins (password for all: 1234)
-| Username | Role |
-|---|---|
-| student1, student2 | Student |
-| electrician, plumber | Worker |
-| warden | Warden |
-| chief | Chief Warden |
+</div>
 
-## Demo steps for viva
-1. Login as `student1`, raise an ELECTRICAL complaint with HIGH priority, logout.
-2. Login as `warden`, click **Demo: Skip 24h**. The row turns yellow (Level 1).
-3. Click **Demo: Skip 24h** again. The row turns red (Level 2, Chief Warden).
-4. Select the row and **Assign Worker**, logout.
-5. Login as `electrician`, **Start Work**, then **Mark Resolved**, logout.
-6. Login as `student1`, **Confirm Solved** (or **Reopen**).
-7. Use **View Details** to show the complete history.
+## ✨ Features
 
-To start again with empty data, close the app and delete the `data` folder.
+- 📝 Students raise, track, confirm or reopen complaints
+- 👷 Wardens assign workers, and workers update progress
+- ⏰ Overdue complaints are **escalated automatically**
+- 📊 Reports, CSV export and full complaint history
+- 🔐 Role-based login with hashed passwords
 
-## Rules
-| Priority | Level 1 (Warden) after | Level 2 (Chief Warden) after |
+## 📸 Screenshots
+
+### Warden Dashboard
+![Warden dashboard with escalated complaints](screenshots/warden-dashboard.png)
+
+### Student Dashboard
+![Student dashboard](screenshots/student-dashboard.png)
+
+| Report | Complaint History |
+|:---:|:---:|
+| ![Report window](screenshots/report.png) | ![Complaint history window](screenshots/history.png) |
+
+<div align="center">
+<img src="screenshots/login.png" alt="Login screen" width="420">
+</div>
+
+## 🔄 How It Works
+
+```mermaid
+flowchart LR
+    A[Open] --> B[Assigned] --> C[In Progress] --> D[Resolved] --> E[Closed]
+    D -- Reopen --> A
+```
+
+| Priority | 🟡 Warden alert | 🔴 Chief Warden alert |
 |---|---|---|
-| HIGH | 24 hours | 48 hours |
-| MEDIUM | 48 hours | 96 hours |
-| LOW | 72 hours | 144 hours |
+| High | after 24 h | after 48 h |
+| Medium | after 48 h | after 96 h |
+| Low | after 72 h | after 144 h |
 
-- Status flow: OPEN -> ASSIGNED -> IN_PROGRESS -> RESOLVED -> CLOSED
-- A reopened complaint gets a new time limit and keeps its old escalation level.
-- One room cannot have two pending complaints of the same category.
-- Escalation is an on-screen alert (colour, level and history). No SMS or email is sent.
-- The app checks deadlines at start, at login and every 30 seconds on the dashboard.
+## 🚀 Run It
 
-## Project structure
-| Package / class | Purpose |
-|---|---|
-| `hostel.Main` | Starts the application |
-| `hostel.model` | User, Complaint and enums |
-| `hostel.data.DataStore` | Saves and loads data in `data/hostel.dat` |
-| `hostel.service.HostelService` | Rules, permissions, escalation, reports |
-| `hostel.ui` | Swing screens |
+You need **JDK 11 or later**.
 
-## Java concepts used
-- OOP: classes, encapsulation, inheritance (`JFrame`, `HostelException`)
-- Enums with fields (`Priority`)
-- Collections: `ArrayList`, `LinkedHashMap`, `Comparator`
-- Custom exception handling
-- File handling and serialization
-- Date and time API (`LocalDateTime`)
-- Swing GUI, event handling with lambdas, `javax.swing.Timer`
-- SHA-256 password hashing
+```bash
+git clone https://github.com/trakilan/Hostel-Maintenance-Portal.git
+cd Hostel-Maintenance-Portal
+```
 
-## Limitations and future scope
-- Runs on one computer. Future: MySQL with JDBC, or a web version.
-- Sample passwords are for demonstration, and users cannot change them yet.
-- Hashing is simple; a real system should use a slow salted hash such as PBKDF2.
-- Future: email alerts, photo upload, worker ratings.
+- **Windows:** double-click `run.bat`
+- **Linux / macOS:** `sh run.sh`
+
+## 🔑 Demo Logins
+
+Password for all: `1234`
+
+| Student | Worker | Warden | Chief Warden |
+|---|---|---|---|
+| `student1`, `student2` | `electrician`, `plumber` | `warden` | `chief` |
+
+💡 **Quick demo:** raise a High priority complaint, log in as `warden`, and click **Demo: Skip 24h** twice.
+
+## 🛠️ Built With
+
+Java · Swing · OOP · Collections · Serialization · `LocalDateTime` · SHA-256
+
+```
+src/hostel
+├── model     # User, Complaint, enums
+├── data      # saving and loading
+├── service   # rules and escalation
+└── ui        # screens
+```
+
+## 🔮 Future Scope
+
+MySQL database · Web version · Email alerts · Photo upload
+
+> **Note:** This is a mini project that runs on one computer. Alerts appear inside the app only.
