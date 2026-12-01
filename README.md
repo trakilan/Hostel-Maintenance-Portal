@@ -21,6 +21,20 @@
 ## 📸 Screenshots
 
 ### Warden Dashboard
+![Warden dashboard with escalated complaints](warden-dashboard.png)
+
+### Student Dashboard
+![Student dashboard](student-dashboard.png)
+
+| Report | Complaint History |
+|:---:|:---:|
+| ![Report window](report.png) | ![Complaint history window](history.png) |
+
+<div align="center">
+<img src="login.png" alt="Login screen" width="420">
+</div>
+
+### Warden Dashboard
 ![Warden dashboard with escalated complaints](screenshots/warden-dashboard.png)
 
 ### Student Dashboard
